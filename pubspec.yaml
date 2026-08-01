@@ -1,6 +1,6 @@
 name: app_update_gate
 description: "Firebase Remote Config-driven force/optional update gate for Flutter apps — pure version-compare logic, a fetch service, and force/optional dialogs. No UI enforced beyond the dialogs; no storage."
-version: 0.1.0
+version: 0.1.1
 homepage: https://github.com/singhvedant/app_update_gate
 
 environment:

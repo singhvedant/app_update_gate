@@ -19,24 +19,26 @@ Future<void> _openStore(String url) async {
 /// system back, single "Update Now" action.
 Future<void> showForceUpdateDialog(
   BuildContext context,
-  UpdateGateResult result,
-) {
+  UpdateGateResult result, {
+  String title = 'Update Required',
+  String fallbackMessage =
+      'A required update is available. Please update to continue using the app.',
+  String primaryLabel = 'Update Now',
+}) {
   return showDialog<void>(
     context: context,
     barrierDismissible: false,
     builder: (dialogContext) => PopScope(
       canPop: false,
       child: AlertDialog(
-        title: const Text('Update Required'),
+        title: Text(title),
         content: Text(
-          result.message.isNotEmpty
-              ? result.message
-              : 'A required update is available. Please update to continue using the app.',
+          result.message.isNotEmpty ? result.message : fallbackMessage,
         ),
         actions: [
           FilledButton(
             onPressed: () => _openStore(result.updateUrl),
-            child: const Text('Update Now'),
+            child: Text(primaryLabel),
           ),
         ],
       ),
@@ -48,29 +50,31 @@ Future<void> showForceUpdateDialog(
 /// persistence — it reappears on the next launch until the app is updated.
 Future<void> showOptionalUpdateDialog(
   BuildContext context,
-  UpdateGateResult result,
-) {
+  UpdateGateResult result, {
+  String title = 'Update Available',
+  String fallbackMessage = 'A new version is available.',
+  String primaryLabel = 'Update Now',
+  String dismissLabel = 'Later',
+}) {
   return showDialog<void>(
     context: context,
     barrierDismissible: true,
     builder: (dialogContext) => AlertDialog(
-      title: const Text('Update Available'),
+      title: Text(title),
       content: Text(
-        result.message.isNotEmpty
-            ? result.message
-            : 'A new version is available.',
+        result.message.isNotEmpty ? result.message : fallbackMessage,
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(),
-          child: const Text('Later'),
+          child: Text(dismissLabel),
         ),
         FilledButton(
           onPressed: () async {
             await _openStore(result.updateUrl);
             if (dialogContext.mounted) Navigator.of(dialogContext).pop();
           },
-          child: const Text('Update Now'),
+          child: Text(primaryLabel),
         ),
       ],
     ),
